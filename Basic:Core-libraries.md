@@ -1,4 +1,4 @@
-# Multilib core libraries and `gcc`
+## Core libraries
 > This is not tested, probably break your system. Try at your own risk
 >
 By default, Hanh Linux supports x64 only `glibc`, `gcc-libs` and `gcc` (`gcc` only support C/C++ ).
@@ -12,7 +12,7 @@ Run a database update:
 ``````````````
 pacman -Syy
 ``````````````
-`glibc` and `gcc-libs` version
+`glibc`, `gcc-libs` and `gcc` version must be similar with the multilib one.
 ## Installation
 > **REPEAT: This is not TESTED. TRY AT YOUR OWN RISK**
 >
