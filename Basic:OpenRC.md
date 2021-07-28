@@ -50,6 +50,7 @@ Or just `rc-status` for current runlevel
 - [Hotplug (deprecated)](https://wiki.gentoo.org/wiki/OpenRC/Event_driven)
 - [Dependency behavior](https://wiki.gentoo.org/wiki/OpenRC#Dependency_behavior)
 ## See also
-- [OpenRC at Gentoo Wiki](https://wiki.gentoo.org/wiki/OpenRC)
-- [OpenRC at Artix Wiki](https://wiki.artixlinux.org/Main/OpenRC)
-- [OpenRC at Arch Wiki](https://wiki.archlinux.org/title/OpenRC)<sup>unofficial support</sup>
+- [OpenRC at Gentoo Wiki](https://wiki.gentoo.org/wiki/OpenRC): More details about OpenRC
+- [OpenRC at Artix Wiki](https://wiki.artixlinux.org/Main/OpenRC): OpenRC configuration and usage
+- [OpenRC at Arch Wiki](https://wiki.archlinux.org/title/OpenRC)<sup>unofficial support</sup>: OpenRC troubleshooting
+- [OpenRC guide on Alpine Linux](https://docs.alpinelinux.org/user-handbook/0.1a/Working/openrc.html): OpenRC basic handbook by Alpine Linux
