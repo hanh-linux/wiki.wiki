@@ -1,7 +1,7 @@
 ## Core libraries
 > This is not tested, probably break your system. Try at your own risk
 >
-By default, Hanh Linux only supports x64 architecture and C/C++ languages `glibc`, `gcc-libs` and `gcc`. This document is a guide to reinstall the multilib one. 
+By default, Hanh Linux only supports x64 architecture and C/C++ languages `glibc`, `gcc-libs` and `gcc` to reduce system size and slowness. This document is a guide to reinstall the multilib one. 
 ## Pre-installation
 Comment out these line in `/etc/pacman.conf`: 
 `````````
