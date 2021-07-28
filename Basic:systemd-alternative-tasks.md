@@ -1,12 +1,10 @@
 ## `systemd` alternative tasks
 > This Wiki page is still updating.
 >
-This guide helps you to find alternative ways to replace `systemd` tasks.
+This guide is for users who just move from other Linux distributions use `systemd` can find a repleacement for its features.
 <br>
 <br>
 From `systemd` [project web page](https://systemd.io/): "Other parts include a logging daemon, utilities to control basic system configuration like the hostname, date, locale, maintain a list of logged-in users and running containers and virtual machines, system accounts, runtime directories and settings, and daemons to manage simple network configuration, network time synchronization, log forwarding, and name resolution."
-### Purpose
-For users who just move from other Linux distributions use `systemd` can find a repleacement for its features.
 ### Logging daemon
 Replaces: `journalctl`
 <br>
@@ -68,8 +66,15 @@ loadkeys <keyboard layout>
 `<keyboard layout>` can be found at `/usr/share/kbd/keymaps`
 
 ### Logged users
-> This part need implement
->
-Replaces: <sup>need implement</sup>
+Replaces: `loginctl`
 <br>
-See logged in users by using: `w`, `who` or `users`
+Use these commands below:
+```````````````````````
+w
+who -a
+users
+```````````````````````
+For more details, see: [UNIX/Linux list current logged in users](https://www.cyberciti.biz/faq/unix-linux-list-current-logged-in-users/)
+### 
+
+
