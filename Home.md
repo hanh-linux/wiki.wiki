@@ -9,6 +9,6 @@ If you cannot find what you need, please check out [ArchWiki](https://wiki.archl
 |Name        |Purpose            |
 |-|-|
 |[Basic](https://github.com/hanhlinux/hanhlinux/wiki/Basic)|Wiki pages for daily usage and basic information|
-|[Developments](https://github.com/hanhlinux/hanhlinux/wiki/Advanced)|Wiki pages that support advanced users|
+|[Advanced](https://github.com/hanhlinux/hanhlinux/wiki/Advanced)|Wiki pages that support advanced users|
 |[Community](https://github.com/hanhlinux/hanhlinux/wiki/Community)|Wiki pages that are written by our community|
 |[External](https://github.com/hanhlinux/hanhlinux/wiki/External)|Redirect to helpful external websites|
