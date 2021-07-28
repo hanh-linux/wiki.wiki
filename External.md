@@ -1,6 +1,6 @@
 ## External
 #### External links that may helpful for your research
-[<- Home](https://github.com/hanhlinux/hanhlinux.github.io/wiki)
+[<- Home](https://github.com/hanhlinux/hanhlinux/wiki)
 <br>
 - [ArchWiki](https://wiki.archlinux.org): For list of softwares, configuration examples and packages usage
 - [Artix Wiki](https://wiki.artixlinux.org): For useful Hanh Linux configuration 
