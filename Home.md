@@ -1,4 +1,4 @@
-## Welcome to the Hanh Linux Wiki!
+## Welcome to the Hanh Wiki!
 > *The wiki is still updating! If you want to write a Wiki page for Hanh Linux, send a Markdown file contains your idea to conux2007@gmail.com. I'll check it out and add it to the **Community** category if it is good*
 >
 **Where you can find something useful for your Hanh Linux daily usage or maybe Linux developments.**
