@@ -1,5 +1,5 @@
 ## OpenRC
-OpenRC (`openrc`) is a dependency-based init system that has more features than the traditional SysVinit (`sysvinit`), replaces the default `/sbin/init` by it own program. It is developed by Gentoo developers and it is designed to use on another GNU/Linux and BSD systems.
+OpenRC (`openrc`) is a dependency-based init system that has more features than the traditional SysVinit (`sysvinit`), replaces the default `/sbin/init` by it own program. It is developed by Gentoo developers and designed to use on another GNU/Linux or BSD systems.
 ## Installation
 By default, `openrc` is installed on your system.
 ### Services
