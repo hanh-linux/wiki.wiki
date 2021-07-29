@@ -1,6 +1,8 @@
 ## Linux From Scratch
 > This Wiki page is still updating.
 >
+> An error occurred with `pacman` 6.0. Use `pacman` 5.2 instead
+>
 This document is a guide for building a LFS system with `pacman` and `openrc` (can be replaced with `runit` or `s6`) to be an Artix-based system. 
 <br>
 Based on [Linux From Scratch 10.1](https://linuxfromscratch.org/lfs/view/stable/)
@@ -21,15 +23,36 @@ See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/cha
 Do not install M4. We will install it later
 ### Install temporary tools
 See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
+<br>
 Do not create directories. `filesystem` package included these directories.
+<br>
 Do not install `libstdc++`. Follow LFS guide to install `gettext`, `bison`, `perl` and `texinfo` to `/tools` instead `/usr` 
-Install `libffi` to `/tools` for Python
+#### Requirements for `pacman` 6.0
+> This is not recommended due to an unexpected error while compiling `pacman`
+>
+##### `libffi`
 ``````````
 ./configure --prefix=/tools --disable-static 
 make
 make install
 ``````````
-With `Python`, use `--with-ensurepip=yes` to install `meson`
+##### `Python`
+``````````
+./configure --prefix=/tools --enable-shared --with-ensurepip=yes ## for setup_tools and its dependencies
+make 
+make install
+``````````
+##### `ninja`
+``````````
+python3 configure.py --bootstrap
+install -vm755 ninja /tools/bin/
+``````````
+##### `meson`
+``````````
+python3 setup.py build
+python3 setup.py install --root=dest
+cp -rv dest/tools/* /tools/
+``````````
 Clean up the temporary system and do backup. If your system has `squashfs-tools`, do a backup by:
 `````````
 mksquashfs $LFS <path to backup file>
@@ -112,14 +135,7 @@ make install
 make
 make install
 ``````````
-##### `meson`
-`pacman` 6.0 or newer version requires `meson` to build. Install to `/tools`
-```````````
-python3 setup.py build
-python3 setup.py install --root=dest
-cp -rv dest/* /tools
-```````````
-##### `pacman`
+##### `pacman` 5.2 or older
 ```````````
 ./configure --prefix=/usr   \
             --disable-doc     \ # need asciidoc
@@ -129,6 +145,19 @@ cp -rv dest/* /tools
 make
 make install
 ```````````
+##### `pacman` 6.0
+> An error happened when building `libalpm.so` related to `/usr/lib/libarchive.a`.
+>
+``````````
+meson --prefix=/usr \
+--buildtype=plain   \
+-Ddoc=disabled        \
+-Ddoxygen=disabled     \
+-Dscriptlet-shell=/usr/bin/bash \
+-Dldconfig=/usr/bin/ldconfig    build
+meson compile -C build
+meson install -C build
+``````````
 ##### `zstd`
 ``````````
 make
