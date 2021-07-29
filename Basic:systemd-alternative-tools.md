@@ -5,7 +5,10 @@ This guide is for users who just move from other Linux distributions use `system
 <br>
 <br>
 From `systemd` [project web page](https://systemd.io/): "Other parts include a logging daemon, utilities to control basic system configuration like the hostname, date, locale, maintain a list of logged-in users and running containers and virtual machines, system accounts, runtime directories and settings, and daemons to manage simple network configuration, network time synchronization, log forwarding, and name resolution."
-### Logging daemon and fowarding
+### Services manager
+Replaces: `systemctl`
+See [Basic:OpenRC](https://github.com/hanhlinux/hanhlinux/wiki/Basic:OpenRC) 
+### Logging daemon
 Replaces: `journalctl`
 <br>
 Install `syslog-ng` and `syslog-ng-openrc` packages. Enable `syslog-ng` service by:
