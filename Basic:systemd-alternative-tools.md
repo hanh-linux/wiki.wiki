@@ -1,11 +1,11 @@
-## `systemd` alternative tasks
+## `systemd` alternative tools
 > This Wiki page is still updating.
 >
 This guide is for users who just move from other Linux distributions use `systemd` can find a repleacement for its features.
 <br>
 <br>
 From `systemd` [project web page](https://systemd.io/): "Other parts include a logging daemon, utilities to control basic system configuration like the hostname, date, locale, maintain a list of logged-in users and running containers and virtual machines, system accounts, runtime directories and settings, and daemons to manage simple network configuration, network time synchronization, log forwarding, and name resolution."
-### Logging daemon
+### Logging daemon and fowarding
 Replaces: `journalctl`
 <br>
 Install `syslog-ng` and `syslog-ng-openrc` packages. Enable `syslog-ng` service by:
@@ -13,6 +13,7 @@ Install `syslog-ng` and `syslog-ng-openrc` packages. Enable `syslog-ng` service 
 rc-service syslog-ng start
 rc-update add syslog-ng default
 ```````````````
+For more information, see [syslog-ng on Gentoo Wiki](https://wiki.gentoo.org/wiki/Syslog-ng#Configuration)
 ### Hostname configuration
 Replaces: `hostnamectl`
 <br>
@@ -74,7 +75,23 @@ w
 who -a
 users
 ```````````````````````
-For more details, see: [UNIX/Linux list current logged in users](https://www.cyberciti.biz/faq/unix-linux-list-current-logged-in-users/)
-### 
+For more details, see [UNIX/Linux list current logged in users](https://www.cyberciti.biz/faq/unix-linux-list-current-logged-in-users/)
+### Network configuration 
+Replaces: `systemd-networkd`
+<br>
+`netifrc` is the default framework for `openrc` for network management and configuration. For usage, see [Netifrc on Gentoo Wiki](https://wiki.gentoo.org/wiki/Netifrc#Configuration_file)
+Also, check out `iwctl`, `wpa_supplicant` and `NetworkManager` as an alternative favor.
+### Network time synchronization
+Replace: `systemd-timesyncd`
+Install `ntp` and `ntp-openrc` packages. Enable `ntp` service by: 
+`````````````````
+rc-service ntp-cilent start
+rc-update add ntp-cilent default
+`````````````````
+For usage, see [NTP on Gentoo Wiki](https://wiki.gentoo.org/wiki/Ntp#Configuration)
 
+### Name resolution
+Replace: `systemd-resolved`
+`dhcpcd` - DHCP Cilent Daemon (not `dhcpd` - DHCP Daemon), `NetworkManager`, `openresolv` are `/etc/resolv.conf` management framework. 
+<br> Also, you can modify `/etc/resolv.conf` manually. See [resolv.conf configuration on Gentoo Wiki](https://wiki.gentoo.org/wiki/Resolv.conf#Configuration)
 
