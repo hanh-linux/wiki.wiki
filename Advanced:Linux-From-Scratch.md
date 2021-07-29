@@ -21,7 +21,7 @@ Do not install M4. We will install it later
 See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
 Do not create directories. `filesystem` package included these directories.
 Do not install `libstdc++`. Follow LFS guide to install `gettext`, `bison`, `perl` and `texinfo` to `/tools` instead `/usr` 
-Install `libffi` to /tools for Python
+Install `libffi` to `/tools` for Python
 ``````````
 ./configure --prefix=/tools --disable-static 
 make
@@ -50,7 +50,6 @@ chroot "$LFS" /usr/bin/env -i   \
     LD_LIBRARY_PATH=/usr/lib:/tools/lib \ 
     /bin/bash --login +h
 `````````````````
-<br>
 Install `pacman` and its dependencies 
 <br>
 ##### `libarchive`
