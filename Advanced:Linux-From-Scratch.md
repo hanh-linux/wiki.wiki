@@ -1,4 +1,6 @@
 ## Linux From Scratch
+> This Wiki page is still updating.
+>
 This document is a guide for building a LFS system with `pacman` and `openrc` (can be replaced with `runit` or `s6`) to be an Artix-based system. 
 <br>
 Based on [Linux From Scratch 10.1](https://linuxfromscratch.org/lfs/view/stable/)
