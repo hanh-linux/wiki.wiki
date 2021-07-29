@@ -11,4 +11,127 @@ Download sources from `wget-list`
 <br> 
 Replaces LFS patches by using them [Artix Linux Gitea](https://gitea.artixlinux.org). Also, some packages won't patch properly so users must manually remove patches from PKGBUILD or install from the server.
 ### Final preparations
-Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to $LFS
+Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,lib64`. Create `$LFS/tools` directory. 
+### Cross-toolchain
+See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
+### Cross compiling
+See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter06/chapter06.html)
+Do not install M4. We will install it later
+### Install temporary tools
+See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
+Do not create directories. `filesystem` package included these directories.
+Do not install `libstdc++`. Follow LFS guide to install `gettext`, `bison`, `perl` and `texinfo` to `/tools` instead `/usr` 
+Install `libffi` to /tools for Python
+``````````
+./configure --prefix=/tools --disable-static 
+make
+make install
+``````````
+With `Python`, use `--with-ensurepip=yes` to install `meson`
+Clean up the temporary system and do backup. If your system has `squashfs-tools`, do a backup by:
+`````````
+mksquashfs $LFS <path to backup file>
+`````````
+To restore, use:
+`````````
+rm -rf $LFS
+unsquashfs -f -d $LFS <path to backup file>
+`````````
+Remember to `umount` virtual kernel filesystems (`$LFS/dev/pts`,`$LFS/dev`, `$LFS/proc`. `$LFS/sys` and `$LFS/run` ) before backup or restore. 
+### Final system
+Don't use anything in [LFS Chapter 8](https://www.linuxfromscratch.org/lfs/view/stable/chapter08/chapter08.html). 
+Enter `chroot` with commands below:
+`````````````````
+chroot "$LFS" /usr/bin/env -i   \
+    HOME=/root                  \
+    TERM="$TERM"                \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/bin:/usr/bin:/sbin:/usr/sbin:/tools/bin:/tools/sbin \
+    LD_LIBRARY_PATH=/usr/lib:/tools/lib \ 
+    /bin/bash --login +h
+`````````````````
+<br>
+Install `pacman` and its dependencies 
+<br>
+##### `libarchive`
+```````````````
+./configure --prefix=/usr --disable-static --without-xml2
+make 
+make install
+```````````````
+##### `zlib`
+````````````````
+./configure --prefix=/usr
+make
+make install
+````````````````
+##### `pkg-config`
+`````````
+./configure --prefix=/usr            \
+            --with-internal-glib       \
+            --disable-compile-warnings \
+            --disable-host-tool        \
+            --disable-shared           \
+            --docdir=/tools/share/doc/pkg-config-0.29.2 ## reduce documentation size
+make 
+make install
+`````````
+##### `libcap`
+`````````
+make
+make RAISE_SETFCAP=no lib=lib prefix=/usr install
+chmod -v 755 /usr/lib/libcap.so
+`````````
+##### `libtool`, `autoconf`, `automake`
+These are `fakeroot` required dependencies to compile. Install to /tools by:
+```````````
+./configure --prefix=/tools
+make
+make install
+```````````
+Install `autoconf` before install `automake`
+##### `fakeroot`
+Move to `doc/`, copy `faked.1` and `fakeroot.1` to `de/`, `es/`, `fr/`, `nl/`, `pt/`, `sv/`.
+<br>
+Use patches for `fakeroot` from [Artix Linux Gitea](https://gitea.artixlinux.org/packagesF/fakeroot/src/branch/master/trunk/) then install `fakeroot` by:
+`````
+./bootstrap
+./configure --prefix=/tools                 \
+            --libdir=/tools/lib/libfakeroot \
+            --with-ipc=sysv
+make
+make install
+`````
+##### `openssl`
+``````````
+./config --prefix=/usr         \
+         --openssldir=/etc/ssl \
+         --libdir=lib          \
+         shared 
+make
+make install
+``````````
+##### `meson`
+`pacman` 6.0 or newer version requires `meson` to build. Install to `/tools`
+```````````
+python3 setup.py build
+python3 setup.py install --root=dest
+cp -rv dest/* /tools
+```````````
+##### `pacman`
+```````````
+./configure --prefix=/usr   \
+            --disable-doc     \ # need asciidoc
+            --disable-shared  \
+            --sysconfdir=/etc \
+            --localstatedir=/var
+make
+make install
+```````````
+##### `zstd`
+``````````
+make
+make prefix=/usr install
+``````````
+#### Install `pacman` package with `pacman`
+Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
