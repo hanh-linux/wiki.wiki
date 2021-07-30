@@ -13,46 +13,22 @@ See [LFS filesystem](https://linuxfromscratch.org/lfs/view/stable/chapter02/chap
 ### Packages and patches
 Download sources from `wget-list`
 <br> 
-Replaces LFS patches by using them [Artix Linux Gitea](https://gitea.artixlinux.org). Also, some packages won't patch properly so users must manually remove patches from PKGBUILD or install from the server.
+- Replaces LFS patches by using them [Artix Linux Gitea](https://gitea.artixlinux.org). Also, some packages won't patch properly so users must manually remove patches from PKGBUILD or install from the server.
 ### Final preparations
-Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,lib64`. Create `$LFS/tools` directory. 
+- Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,lib64`. Create `$LFS/tools` directory. 
+- Remove `.BUILDINFO`, `.PKGINFO`
 ### Cross-toolchain
 See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
 ### Cross compiling
 See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter06/chapter06.html)
-Do not install M4. We will install it later
+- Do not install M4. We will install it later
 ### Install temporary tools
 See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
+- `filesystem` package included essential directories so you only need to modify essential files.
+- Follow LFS guide to install `libstdc++`. Install `gettext`, `bison`, `perl`, `texinfo` to `/tools` instead `/usr`
+- For `pacman` 5.2 or older, follow LFS guide install `Python` (required for `glibc`)
+- For `pacman` 6.0, see [Advanced:Linux From Scratch:pacman 6.0]()
 <br>
-Do not create directories. `filesystem` package included these directories.
-<br>
-Do not install `libstdc++`. Follow LFS guide to install `gettext`, `bison`, `perl` and `texinfo` to `/tools` instead `/usr` 
-#### Requirements for `pacman` 6.0
-> This is not recommended due to an unexpected error while compiling `pacman`
->
-##### `libffi`
-``````````
-./configure --prefix=/tools --disable-static 
-make
-make install
-``````````
-##### `Python`
-``````````
-./configure --prefix=/tools --enable-shared --with-ensurepip=yes ## for setup_tools and its dependencies
-make 
-make install
-``````````
-##### `ninja`
-``````````
-python3 configure.py --bootstrap
-install -vm755 ninja /tools/bin/
-``````````
-##### `meson`
-``````````
-python3 setup.py build
-python3 setup.py install --root=dest
-cp -rv dest/tools/* /tools/
-``````````
 Clean up the temporary system and do backup. If your system has `squashfs-tools`, do a backup by:
 `````````
 mksquashfs $LFS <path to backup file>
@@ -65,6 +41,7 @@ unsquashfs -f -d $LFS <path to backup file>
 Remember to `umount` virtual kernel filesystems (`$LFS/dev/pts`,`$LFS/dev`, `$LFS/proc`. `$LFS/sys` and `$LFS/run` ) before backup or restore. 
 ### Final system
 Don't use anything in [LFS Chapter 8](https://www.linuxfromscratch.org/lfs/view/stable/chapter08/chapter08.html). 
+<br>
 Enter `chroot` with commands below:
 `````````````````
 chroot "$LFS" /usr/bin/env -i   \
@@ -145,23 +122,33 @@ make install
 make
 make install
 ```````````
-##### `pacman` 6.0
-> An error happened when building `libalpm.so` related to `/usr/lib/libarchive.a`.
->
-``````````
-meson --prefix=/usr \
---buildtype=plain   \
--Ddoc=disabled        \
--Ddoxygen=disabled     \
--Dscriptlet-shell=/usr/bin/bash \
--Dldconfig=/usr/bin/ldconfig    build
-meson compile -C build
-meson install -C build
-``````````
+For `pacman` 6.0, see [Advanced:Linux From Scratch:pacman 6.0]()
 ##### `zstd`
 ``````````
 make
 make prefix=/usr install
 ``````````
+Add a regular user to `/etc/passwd` since `makepkg` is not allowed to run with `root` permission:
+````````````````
+<username>:x:1000:999:/home/<username>:/bin/bash
+````````````````
+`/etc/group` must contain `users:x:999:`
+<br>
+Create `<username>` home directory:
+`````````````````
+mkdir -pv /home/<username>
+chown -Rv <username>:users /home/username/
+`````````````````
+Rechroot with <username>: 
+``````````````
+chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
+     HOME=/home/<username>     \
+     TERM="$TERM"       \
+     PS1='$? \u:\w \$ ' \
+     PATH=/bin:/usr/bin:/sbin:/usr/sbin:/tools/bin:/tools/sbin \
+     /usr/bin/bash --login +h
+``````````````
+> From here, you should split 
+>
 #### Install `pacman` package with `pacman`
 Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
