@@ -63,6 +63,12 @@ python3 setup.py install --root=dest
 cp -rv dest/tools/* /tools/
 ``````````
 <br>
+Install `vim` as a temporary text editor.
+`````````
+./configure --prefix=/tools
+make
+make install
+`````````
 Clean up the temporary system and do backup. If your system has `squashfs-tools`, do a backup by:
 
 `````````
@@ -218,23 +224,30 @@ pacman -U pacman-*.pkg.tar.*
 The process would be like: 
 - Create a directory in your `home` directory
 - Download `PKGBUILD`, patches, binary file, config, .etc from [Artix Linux Gitea]() and copy package tarball to a directory.
-- Disable `groups`, `depends`, `makedepends`, `checkdepends` in `PKGBUILD`
-- Modify `source` for local files 
+- Disable `groups`, `depends`, `makedepends`, `checkdepends` in `PKGBUILD`.
+- Modify `source` for local files .
 - Remove all the things related to multilib build process since LFS doesn't support multilib. (`glibc` and `gcc` build files include this)
-- Use `makepkg --skipinteg --nocheck` 
+- Use `makepkg --skipinteg` (and `--nocheck` for unnecessary packages)  
 - Use `pacman -U <package>.pkg.tar.zst --overwrite '*'` since a lot of binaries, libraries and files are existed. 
 #### Note
 - Do not compile `eudev`, `zlib`, `shadow`, `pam`, `linux` and `linux-headers` since some problems may happen with these packages.
 - Do not compile `sysvinit` because we are using `openrc` as a replacement. 
-- Due to differences with the tarball, some patches won't be able to apply to the source. Simply disable them to continue the process.
+- Due to differences with the tarballs, some patches won't be able to apply to the source. Simply disable them to continue the process.
 - Some `PKGBUILD` files build split packages, simply remove it from `pkgname` and its `package-*` function if you want to save size except listed packages below. 
 - Some `PKGBUILD` files won't work properly at the first time. Modify the `PKGBUILD` and test it again for several times.
-> From here, this may be not compatible with some machines. Use this as a refence
+- Use the packages and their dependencies in `base` `PKGBUILD`. See [`base` from Artix Linux Gitea](). 
+- Due to compling error, try to disable some `configure` flags. Use the part below as a reference.
+#### Individual packages
+> RENOTE: Use this as a reference.
 >
+##### `filesystem`
+- Install `iana-etc` before install `filesystem`
+- Some files in `/etc` with `*.pacnew` are package files. Use them later to restore default or remove them.
 ##### `glibc`
 - Remove all other split packages from `pkgname` and its function except `glibc`
 - Remove all `CFLAGS` and `CXXFLAGS` at `/etc/makepkg.conf` for build process. After that, restore them. 
 - Remove all lines that modify `CFLAGS` and `CXXFLAGS` except the re-enable fortify one.
+- Remove all `i686` build lines.
 - Modify the `_configure_flags` to be:
 `````
       --prefix=/usr
@@ -280,5 +293,41 @@ The process would be like:
       gdc_include_dir=/usr/include/dlang/gdc
 
 ````````````````````
-- Remove all `*/32/*` libraries lines. Also, `libatomic`, `libgomp`, `libitm`, `libquadmath`, `libsanitizer/{a,l,ub,t}san`, libstdc++-v3/src` and `libvtv` are available to `install-toolexeclibsLTLIBRARIES`.
+- Remove all `*/32/*` libraries lines. Also, `libatomic`, `libgomp`, `libitm`, `libquadmath`, `libsanitizer/{a,l,ub,t}san`, `libstdc++-v3/src` and `libvtv` are available to `install-toolexeclibsLTLIBRARIES`.
 - Do not use `install-info` for `gcc-libs` to reduce compile time. 
+##### `bash`
+- Comment out all `sha256sums` part after `package()`
+##### `tzdata`
+- Simply download it from Artix Linux mirror and install. See mirrorlist below
+##### `fakeroot`
+- Remove line contains `po4a`. Manually copy `faked.1` and `fakeroot.1` like above before `makepkg`.
+##### `pacman` dependencies
+- Similar to above, make packages and install `libarchive` as the last packages.
+#### Install another packages
+##### Pre-installation
+- Download `wget` tarball from [BLFS](https://www.linuxfromscratch.org/blfs/view/stable/basicnet/wget.html)
+- Install the package by:
+``````````
+./configure --prefix=/tools --with-ssl=openssl
+make
+make install
+``````````
+- Download `artix-mirrorlist` from one of Artix Linux mirrors. See [available mirrors]()
+- Use `pacman -U artix-mirrorlist*.pkg.tar.*`
+- Go to `/etc/pacman.conf`: 
+  - Uncomment `XferCommand` line with `wget`and change it to `XferCommand = /tools/bin/wget --no-check-certificate <flags>`
+  - Uncomment `galaxy`, `world` and `system` repositories. 
+- Modify `/etc/resolv.conf` contains at least one `nameserver`
+- Use `pacman -Syy curl` to install `curl` as the main packages downloader.
+- Go to `/etc/pacman.conf` again:
+  - Comment out `XferCommand` line with `/tools/bin/wget`
+  - Uncomment `XferCommand` line uses `curl`
+- Do a `pacman -Syy`
+##### Installation
+- Install `eudev`, `zlib`, `shadow`, `pam`, `linux` and `linux-headers` with `--overwrite` flag.
+- Install `linux-firmware`, `mkinitcpio`, `sudo` (or `opendoas`), `openrc`, networking programs, `grub` and a text editor.
+##### Post installation
+- Configure `/etc/sudoers` (`/etc/doas.conf` if you use `opendoas`).
+- Reset `root` password with `passwd` 
+#### Finish build
+- Remove `/tools` to save size and 
