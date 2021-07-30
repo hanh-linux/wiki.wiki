@@ -30,6 +30,7 @@ See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs
 - For `pacman` 6.0, see [Advanced:Linux From Scratch:pacman 6.0]()
 <br>
 Clean up the temporary system and do backup. If your system has `squashfs-tools`, do a backup by:
+
 `````````
 mksquashfs $LFS <path to backup file>
 `````````
@@ -148,7 +149,10 @@ chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
      PATH=/bin:/usr/bin:/sbin:/usr/sbin:/tools/bin:/tools/sbin \
      /usr/bin/bash --login +h
 ``````````````
-> From here, you should split 
+> It is recommended to split 3 terminal emulator. 
+- A `root` account on host to download patches, configuration files and other important files
+- A `root` account on `chroot` to install packages via `pacman`
+- 
 >
 #### Install `pacman` package with `pacman`
 Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
