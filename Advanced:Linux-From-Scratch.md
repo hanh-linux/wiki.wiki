@@ -21,7 +21,7 @@ Download sources from `wget-list`
 See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
 ### Cross compiling
 See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter06/chapter06.html)
-- Do not install M4. We will install it later
+- Do not install `m4`. We will install it later
 ### Install temporary tools
 See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
 - `filesystem` package included essential directories so you only need to modify essential files.
@@ -152,7 +152,13 @@ chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
 > It is recommended to split 3 terminal emulator. 
 - A `root` account on host to download patches, configuration files and other important files
 - A `root` account on `chroot` to install packages via `pacman`
-- 
+- An unprivileged user to use `makepkg`
 >
 #### Install `pacman` package with `pacman`
-Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
+- Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
+- From `PKGBUILD`, comment out the `depends`, `makedepends`, `checkdepends` and `groups` line. We won't use package group, also ignore dependencies that are not installed via `pacman`.
+- Modify `sources` so it only includes local `pacman` tarball, `makepkg.conf` and `pacman.conf`. 
+For `pacman` 6.0, modify `meson` in `build` function like [this](https://github.com/hanhlinux/hanhlinux/wiki/Advanced:Linux-From-Scratch:pacman-6.0)
+For `pacman` 5.2, use the `configure` for `pacman` above.
+
+ 
