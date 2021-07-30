@@ -1,7 +1,7 @@
 ## Linux From Scratch
 > This Wiki page is still updating.
 >
-> An error occurred with `pacman` 6.0. Use `pacman` 5.2 instead
+> `pacman` 6.0 build error is fixed. See [this thread](https://bbs.archlinux.org/viewtopic.php?pid=1985353#p1985353)
 >
 This document is a guide for building a LFS system with `pacman` and `openrc` (can be replaced with `runit` or `s6`) to be an Artix-based system. 
 <br>
@@ -16,7 +16,7 @@ Download sources from `wget-list`
 - Replaces LFS patches by using them [Artix Linux Gitea](https://gitea.artixlinux.org). Also, some packages won't patch properly so users must manually remove patches from PKGBUILD or install from the server.
 ### Final preparations
 - Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,lib64`. Create `$LFS/tools` directory. 
-- Remove `.BUILDINFO`, `.PKGINFO`
+- Remove `.BUILDINFO`, `.PKGINFO` and `.MTREE`
 ### Cross-toolchain
 See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
 ### Cross compiling
@@ -24,10 +24,44 @@ See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/cha
 - Do not install `m4`. We will install it later
 ### Install temporary tools
 See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
+- Enter `chroot` with command below:
+Enter `chroot` with commands below:
+`````````````````
+chroot "$LFS" /usr/bin/env -i   \
+    HOME=/root                  \
+    TERM="$TERM"                \
+    PS1='(lfs chroot) \u:\w\$ ' \
+    PATH=/bin:/usr/bin:/sbin:/usr/sbin:/tools/bin:/tools/sbin \
+    LD_LIBRARY_PATH=/usr/lib:/tools/lib \ 
+    /bin/bash --login +h
+`````````````````
 - `filesystem` package included essential directories so you only need to modify essential files.
-- Follow LFS guide to install `libstdc++`. Install `gettext`, `bison`, `perl`, `texinfo` to `/tools` instead `/usr`
+- Skip `libstdc++` installation. Install `gettext`, `bison`, `perl`, `texinfo` to `/tools` instead `/usr`
 - For `pacman` 5.2 or older, follow LFS guide install `Python` (required for `glibc`)
-- For `pacman` 6.0, see [Advanced:Linux From Scratch:pacman 6.0]()
+- For `pacman` 6.0, install `libffi`, `Python`, `ninja` and `meson` to `/tools` as `make` dependencies 
+##### `libffi`
+``````````
+./configure --prefix=/tools --disable-static 
+make
+make install
+``````````
+##### `Python`
+``````````
+./configure --prefix=/tools --enable-shared --with-ensurepip=yes ## for setup_tools and its dependencies
+make 
+make install
+``````````
+##### `ninja`
+``````````
+python3 configure.py --bootstrap
+install -vm755 ninja /tools/bin/
+``````````
+##### `meson`
+``````````
+python3 setup.py build
+python3 setup.py install --root=dest
+cp -rv dest/tools/* /tools/
+``````````
 <br>
 Clean up the temporary system and do backup. If your system has `squashfs-tools`, do a backup by:
 
@@ -55,12 +89,6 @@ chroot "$LFS" /usr/bin/env -i   \
 `````````````````
 Install `pacman` and its dependencies 
 <br>
-##### `libarchive`
-```````````````
-./configure --prefix=/usr --disable-static --without-xml2
-make 
-make install
-```````````````
 ##### `zlib`
 ````````````````
 ./configure --prefix=/usr
@@ -113,6 +141,15 @@ make install
 make
 make install
 ``````````
+
+##### `libarchive`
+> `libarchive` must be the last one to be compiled, otherwise `pacman` will fail when trying to compile `libalpm.so` 
+>
+```````````````
+./configure --prefix=/usr --disable-static --without-xml2
+make 
+make install
+```````````````
 ##### `pacman` 5.2 or older
 ```````````
 ./configure --prefix=/usr   \
@@ -123,7 +160,17 @@ make install
 make
 make install
 ```````````
-For `pacman` 6.0, see [Advanced:Linux From Scratch:pacman 6.0]()
+##### `pacman` 6.0
+``````````
+meson --prefix=/usr \
+--buildtype=plain   \
+-Ddoc=disabled        \
+-Ddoxygen=disabled     \
+-Dscriptlet-shell=/usr/bin/bash \
+-Dldconfig=/usr/bin/ldconfig    build
+meson compile -C build
+meson install -C build
+``````````
 ##### `zstd`
 ``````````
 make
@@ -147,7 +194,8 @@ chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
      TERM="$TERM"       \
      PS1='$? \u:\w \$ ' \
      PATH=/bin:/usr/bin:/sbin:/usr/sbin:/tools/bin:/tools/sbin \
-     /usr/bin/bash --login +h
+     LD_LIBRARY_PATH=/usr/lib:/tools/lib \
+     /bin/bash --login +h
 ``````````````
 > It is recommended to split 3 terminal emulator. 
 - A `root` account on host to download patches, configuration files and other important files
@@ -155,10 +203,82 @@ chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
 - An unprivileged user to use `makepkg`
 >
 #### Install `pacman` package with `pacman`
+- Move to your `home` directory
 - Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
 - From `PKGBUILD`, comment out the `depends`, `makedepends`, `checkdepends` and `groups` line. We won't use package group, also ignore dependencies that are not installed via `pacman`.
+- Use `makepkg --nocheck --skipinteg` to compile the packages
 - Modify `sources` so it only includes local `pacman` tarball, `makepkg.conf` and `pacman.conf`. 
-For `pacman` 6.0, modify `meson` in `build` function like [this](https://github.com/hanhlinux/hanhlinux/wiki/Advanced:Linux-From-Scratch:pacman-6.0)
-For `pacman` 5.2, use the `configure` for `pacman` above.
+- For `pacman` 5.2, use the `configure` for `pacman` above.
+- Use `root` permission to install `pacman` by:
+```````
+pacman -U pacman-*.pkg.tar.*
+```````
+- Go to `/etc/pacman.conf`, disable `SigOptions` at line 39 and 40 and all remote server.
+#### Install packages to final system
+The process would be like: 
+- Create a directory in your `home` directory
+- Download `PKGBUILD`, patches, binary file, config, .etc from [Artix Linux Gitea]() and copy package tarball to a directory.
+- Disable `groups`, `depends`, `makedepends`, `checkdepends` in `PKGBUILD`
+- Modify `source` for local files 
+- Remove all the things related to multilib build process since LFS doesn't support multilib. (`glibc` and `gcc` build files include this)
+- Use `makepkg --skipinteg --nocheck` 
+- Use `pacman -U <package>.pkg.tar.zst --overwrite '*'` since a lot of binaries, libraries and files are existed. 
+#### Note
+- Do not compile `eudev`, `zlib`, `shadow`, `pam`, `linux` and `linux-headers` since some problems may happen with these packages.
+- Do not compile `sysvinit` because we are using `openrc` as a replacement. 
+- Due to differences with the tarball, some patches won't be able to apply to the source. Simply disable them to continue the process.
+- Some `PKGBUILD` files build split packages, simply remove it from `pkgname` and its `package-*` function if you want to save size except listed packages below. 
+- Some `PKGBUILD` files won't work properly at the first time. Modify the `PKGBUILD` and test it again for several times.
+> From here, this may be not compatible with some machines. Use this as a refence
+>
+##### `glibc`
+- Remove all other split packages from `pkgname` and its function except `glibc`
+- Remove all `CFLAGS` and `CXXFLAGS` at `/etc/makepkg.conf` for build process. After that, restore them. 
+- Remove all lines that modify `CFLAGS` and `CXXFLAGS` except the re-enable fortify one.
+- Modify the `_configure_flags` to be:
+`````
+      --prefix=/usr
+      --with-headers=/usr/include
+      --enable-kernel=4.4
+      --enable-multi-arch
+      --enable-stack-protector=strong
+      --disable-profile
+      --disable-werror
+`````
+##### `gcc` and `gcc-libs`
+- Remove all split packages at `pkgname` and functions except `gcc` and `gcc-libs`
+- Use configure flags as below:
+````````````````````
+      --prefix=/usr \
+      --libdir=/usr/lib \
+      --libexecdir=/usr/lib \
+      --mandir=/usr/share/man \
+      --infodir=/usr/share/info \
+      --enable-languages=c,c++ \
+      --with-isl \
+      --with-linker-hash-style=gnu \
+      --with-system-zlib \
+      --enable-__cxa_atexit \
+      --enable-cet=auto \
+      --enable-checking=release \
+      --enable-clocale=gnu \
+      --enable-default-pie \
+      --enable-default-ssp \
+      --enable-gnu-indirect-function \
+      --enable-gnu-unique-object \
+      --enable-install-libiberty \
+      --enable-linker-build-id \
+      --enable-lto \
+      --enable-plugin \
+      --enable-threads=posix \
+      --disable-libssp \
+      --disable-libstdcxx-pch \
+      --disable-libunwind-exceptions \
+      --disable-werror \
+      --enable-shared \
+      --disable-multilib \
+      gdc_include_dir=/usr/include/dlang/gdc
 
- 
+````````````````````
+- Remove all `*/32/*` libraries lines. Also, `libatomic`, `libgomp`, `libitm`, `libquadmath`, `libsanitizer/{a,l,ub,t}san`, libstdc++-v3/src` and `libvtv` are available to `install-toolexeclibsLTLIBRARIES`.
+- Do not use `install-info` for `gcc-libs` to reduce compile time. 
