@@ -367,6 +367,6 @@ update-grub
 > Install `efibootmgr` to LFS if you want to use UEFI boot.
 >
 ### See also: 
-[UEFI on LFS](https://www.linuxfromscratch.org/hints/downloads/files/lfs-uefi.txt): Guide to setup UEFI on LFS
-[benvd/lfs-pacman](https://github.com/benvd/lfs-pacman): `pacman` on LFS
-[LFS bootable image on Hanh Wiki]()<sup>not available</sup>: Create an image allow to boot LFS read-only from external devices. 
+- [UEFI on LFS](https://www.linuxfromscratch.org/hints/downloads/files/lfs-uefi.txt): Guide to setup UEFI on LFS
+- [benvd/lfs-pacman](https://github.com/benvd/lfs-pacman): `pacman` on LFS
+- [LFS bootable image on Hanh Wiki]()<sup>not available</sup>: Create an image allow to boot LFS read-only from external devices. 
