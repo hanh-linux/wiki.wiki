@@ -1,11 +1,11 @@
 ## Basic:Installation
 ### Pre-installation
 - Make sure you're using BIOS instead of UEFI. Only install Hanh Linux into a disk that isn't contain another OS. We will support this in the near future. 
-- Make sure you have compatible system requirements. See [system requirements](). 
+- Make sure you have compatible system requirements. See [system requirements](https://osdn.net/projects/hanhlinuxiso/releases/). 
 ### Installation 
 - Boot from external devices. 
 - Type `hanh` to boot. 
-- Login and change keymaps by using: `loadkey *`
+- Login and change keymaps by using: `loadkey`
 - Run `installer` to start the installation. 
 - After finish installation, reboot into your installed system. 
 ### Post installation 
