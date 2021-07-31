@@ -1,5 +1,5 @@
 ## Linux From Scratch
-> This Wiki page is for advanced. Try at your own risks.
+> This Wiki page is for advanced users. Try at your own risks.
 >
 > `pacman` 6.0 build error is fixed. See [this thread](https://bbs.archlinux.org/viewtopic.php?pid=1985353#p1985353)
 >
