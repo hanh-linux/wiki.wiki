@@ -1,4 +1,4 @@
-## Installation
+## Basic:Installation
 ### Pre-installation
 - Make sure you're using BIOS instead of UEFI. Only install Hanh Linux into a disk that isn't contain another OS. We will support this in the near future. 
 - Make sure you have compatible system requirements. See [system requirements](). 
