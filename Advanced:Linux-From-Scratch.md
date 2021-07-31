@@ -5,7 +5,7 @@
 >
 This document is a guide for building a LFS system with `pacman` and `openrc` (can be replaced with `runit` or `s6`) to be an Artix-based system. 
 <br>
-Based on [Linux From Scratch 10.1](https://linuxfromscratch.org/lfs/view/stable/)
+Based on [Linux From Scratch 10.1](https://linuxfromscratch.org/lfs/view/stable/) and [benvd/lfs-pacman](https://github.com/benvd/lfs-pacman)
 ### Requirements
 See [LFS requirements](https://linuxfromscratch.org/lfs/view/stable/chapter02/hostreqs.html)
 ### Filesystem
@@ -210,7 +210,7 @@ chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
 >
 #### Install `pacman` package with `pacman`
 - Move to your `home` directory
-- Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea]()
+- Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea](https://gitea.artixlinux.org/packagesP/pacman/src/branch/master/trunk)
 - From `PKGBUILD`, comment out the `depends`, `makedepends`, `checkdepends` and `groups` line. We won't use package group, also ignore dependencies that are not installed via `pacman`.
 - Use `makepkg --nocheck --skipinteg` to compile the packages
 - Modify `sources` so it only includes local `pacman` tarball, `makepkg.conf` and `pacman.conf`. 
@@ -223,7 +223,7 @@ pacman -U pacman-*.pkg.tar.*
 #### Install packages to final system
 The process would be like: 
 - Create a directory in your `home` directory
-- Download `PKGBUILD`, patches, binary file, config, .etc from [Artix Linux Gitea]() and copy package tarball to a directory.
+- Download `PKGBUILD`, patches, binary file, config, .etc from [Artix Linux Gitea](https://gitea.artixlinux.org) and copy package tarball to a directory.
 - Disable `groups`, `depends`, `makedepends`, `checkdepends` in `PKGBUILD`.
 - Modify `source` for local files .
 - Remove all the things related to multilib build process since LFS doesn't support multilib. (`glibc` and `gcc` build files include this)
@@ -235,8 +235,8 @@ The process would be like:
 - Due to differences with the tarballs, some patches won't be able to apply to the source. Simply disable them to continue the process.
 - Some `PKGBUILD` files build split packages, simply remove it from `pkgname` and its `package-*` function if you want to save size except listed packages below. 
 - Some `PKGBUILD` files won't work properly at the first time. Modify the `PKGBUILD` and test it again for several times.
-- Use the packages and their dependencies in `base` `PKGBUILD`. See [`base` from Artix Linux Gitea](). 
-- Due to compling error, try to disable some `configure` flags. Use the part below as a reference.
+- Use the packages and their dependencies in `base` `PKGBUILD`. See [`base` from Artix Linux Gitea](https://gitea.artixlinux.org/packagesB/base/src/branch/master/trunk/PKGBUILD). 
+- Due to compiling error, try to disable some `configure` flags. Use the part below as a reference.
 #### Individual packages
 > RENOTE: Use this as a reference.
 >
@@ -312,7 +312,7 @@ The process would be like:
 make
 make install
 ``````````
-- Download `artix-mirrorlist` from one of Artix Linux mirrors. See [available mirrors]()
+- Download `artix-mirrorlist` from one of Artix Linux mirrors. See [available mirrors](https://gitea.artixlinux.org/packagesA/artix-mirrorlist/src/branch/master/trunk/mirrorlist)
 - Use `pacman -U artix-mirrorlist*.pkg.tar.*`
 - Go to `/etc/pacman.conf`: 
   - Uncomment `XferCommand` line with `wget`and change it to `XferCommand = /tools/bin/wget --no-check-certificate <flags>`
@@ -329,6 +329,7 @@ make install
 ##### Post installation
 - Configure `/etc/sudoers` (`/etc/doas.conf` if you use `opendoas`).
 - Reset `root` password with `passwd` 
+- Create a symlink for `openrc-init` to `init` or the system won't boot normally. 
 #### Finish build
 - Remove `/tools` to save size and avoid some problems with `mkinitcpio`. Remove `/sources` to save size.
 - Strip debugging symbols by using the following commands (optional): 
@@ -362,6 +363,10 @@ find /usr/{bin,libexec} -type f \
 grub-install --target i386-pc /dev/sdX
 update-grub
 ``````````````````````
-- Or if your LFS partition is installed on the same disk with your host, you must have the separate `/boot` partition and `update-grub` into it. 
+- Or if your LFS partition is installed on the same disk with your host, you must have the separate `/boot` partition and `os-prober`. Then run `update-grub`. 
 > Install `efibootmgr` to LFS if you want to use UEFI boot.
 >
+### See also: 
+[UEFI on LFS](https://www.linuxfromscratch.org/hints/downloads/files/lfs-uefi.txt): Guide to setup UEFI on LFS
+[benvd/lfs-pacman](https://github.com/benvd/lfs-pacman): `pacman` on LFS
+[LFS bootable image on Hanh Wiki]()<sup>not available</sup>: Create an image allow to boot LFS read-only from external devices. 
