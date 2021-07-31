@@ -3,7 +3,7 @@
 
 [<- Home](https://github.com/hanhlinux/hanhlinux/wiki/)
 - [Hanh Linux](https://github.com/hanhlinux/hanhlinux/wiki/Basic:Hanh-Linux)
-- [Installation]()<sup>not available</sup>
+- [Installation](https://github.com/hanhlinux/hanhlinux/wiki/Basic:Installation)
 - [OpenRC](https://github.com/hanhlinux/hanhlinux/wiki/Basic:OpenRC)
 - [Core libraries](https://github.com/hanhlinux/hanhlinux/wiki/Basic:Core-libraries)<sup>untested</sup>
 - [systemd alternative tools](https://github.com/hanhlinux/hanhlinux/wiki/Basic:systemd-alternative-tools)
