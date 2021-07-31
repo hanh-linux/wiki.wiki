@@ -1,6 +1,4 @@
 ## Hanh Linux
-> *This Wiki isn't really a Wiki page*
->
 A Linux distribution based on Artix by using LFS/BLFS guide to build. Hanh Linux supports x86_64 architecture, with rolling-release model and have a guided installer for users.
 ### Purpose
 - Simplicity: Hanh Linux tries to make it simple without removing a lot of base and network-related packages.
