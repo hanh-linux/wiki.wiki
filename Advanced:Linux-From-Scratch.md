@@ -1,5 +1,5 @@
 ## Linux From Scratch
-> This Wiki page is still updating.
+> This Wiki page is for advanced. Try at your own risk
 >
 > `pacman` 6.0 build error is fixed. See [this thread](https://bbs.archlinux.org/viewtopic.php?pid=1985353#p1985353)
 >
@@ -62,8 +62,8 @@ python3 setup.py build
 python3 setup.py install --root=dest
 cp -rv dest/tools/* /tools/
 ``````````
-<br>
 Install `vim` as a temporary text editor.
+
 `````````
 ./configure --prefix=/tools
 make
@@ -330,4 +330,38 @@ make install
 - Configure `/etc/sudoers` (`/etc/doas.conf` if you use `opendoas`).
 - Reset `root` password with `passwd` 
 #### Finish build
-- Remove `/tools` to save size and 
+- Remove `/tools` to save size and avoid some problems with `mkinitcpio`. Remove `/sources` to save size.
+- Strip debugging symbols by using the following commands (optional): 
+````````````
+save_usrlib="libquadmath.so.0.0.0 libstdc++.so.6.0.28 libitm.so.1.0.0 libatomic.so.1.2.0 ld-2.33.so libc-2.33.so libpthread-2.33.so libthread_db-1.0.so" 
+
+cd /usr/lib
+
+for LIB in $save_usrlib; do
+    objcopy --only-keep-debug $LIB $LIB.dbg
+    strip --strip-unneeded $LIB
+    objcopy --add-gnu-debuglink=$LIB.dbg $LIB
+done
+
+unset LIB save_usrlib
+
+find /usr/lib -type f -name \*.a \
+   -exec strip --strip-debug {} ';'
+
+find /usr/lib -type f -name \*.so* ! -name \*dbg \
+   -exec strip --strip-unneeded {} ';'
+
+find /usr/{bin,libexec} -type f \
+    -exec strip --strip-all {} ';'
+````````````
+- Remove `src` and `pkg` in any compiled package build directories. Move to your host `/home` to reuse it again for future build. 
+- Remove `<username>` by using: `userdel -r <username>`
+- Remove `/boot/initramfs*`
+- Modify `/etc/fstab`, run `mkinitcpio -p linux` and install `grub` bootloader to your disk by:
+``````````````````````
+grub-install --target i386-pc /dev/sdX
+update-grub
+``````````````````````
+- Or if your LFS partition is installed on the same disk with your host, you must have the separate `/boot` partition and `update-grub` into it. 
+> Install `efibootmgr` to LFS if you want to use UEFI boot.
+>
