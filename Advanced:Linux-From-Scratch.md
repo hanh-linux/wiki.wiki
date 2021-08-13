@@ -354,7 +354,7 @@ find /usr/lib -type f -name \*.so* ! -name \*dbg \
 find /usr/{bin,libexec} -type f \
     -exec strip --strip-all {} ';'
 ````````````
-- Remove `src` and `pkg` in any compiled package build directories. Move to your host `/home` to reuse it again for future build. 
+- Remove `src` and `pkg` in any compiled package build directories. Move build directory to your host `/home` to reuse it again for future build. 
 - Remove `<username>` by using: `userdel -r <username>`
 - Remove `/boot/initramfs*`
 - Modify `/etc/fstab`, run `mkinitcpio -p linux` and install `grub` bootloader to your disk by:
