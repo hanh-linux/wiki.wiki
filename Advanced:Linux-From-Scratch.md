@@ -203,11 +203,10 @@ chroot --userspec=1000:999 "$LFS" /usr/bin/env -i \
      LD_LIBRARY_PATH=/usr/lib:/tools/lib \
      /bin/bash --login +h
 ``````````````
-> It is recommended to split 3 terminal emulator. 
+It is recommended to split 3 terminal emulator. 
 - A `root` account on host to download patches, configuration files and other important files
 - A `root` account on `chroot` to install packages via `pacman`
 - An unprivileged user to use `makepkg`
->
 #### Install `pacman` package with `pacman`
 - Move to your `home` directory
 - Download `PKGBUILD`, `makepkg.conf` and `pacman.conf` from [Artix Linux Gitea](https://gitea.artixlinux.org/packagesP/pacman/src/branch/master/trunk)
