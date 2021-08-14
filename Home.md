@@ -6,7 +6,7 @@
 
 **Where you can find something useful for your Hanh Linux daily usage or maybe Linux developments.**
 <br>
-If you cannot find what you need, please check out [ArchWiki](https://wiki.archlinux.org) and [Artix Wiki](https://wiki.artixlinux.org/)
+If you cannot find what you need, please check out [ArchLinux Wiki](https://wiki.archlinux.org) and [Artix Wiki](https://wiki.artixlinux.org/)
 
 # Categories
 |Name        |Purpose            |
