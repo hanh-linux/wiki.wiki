@@ -15,7 +15,7 @@ Download sources from `wget-list`
 <br> 
 - Replaces LFS patches by using them [Artix Linux Gitea](https://gitea.artixlinux.org). Also, some packages won't patch properly so users must manually remove patches from PKGBUILD or install from the server.
 ### Final preparations
-- Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,lib64`. Create `$LFS/tools` directory. 
+- Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,`lib64`. Create `$LFS/tools` directory. 
 - Remove `.BUILDINFO`, `.PKGINFO` and `.MTREE`
 ### Cross-toolchain
 See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
