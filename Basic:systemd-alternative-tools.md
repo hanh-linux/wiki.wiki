@@ -95,6 +95,7 @@ For usage, see [NTP on Gentoo Wiki](https://wiki.gentoo.org/wiki/Ntp#Configurati
 
 ### Name resolution
 Replace: `systemd-resolved`
+<br>
 `dhcpcd` - DHCP Cilent Daemon (not `dhcpd` - DHCP Daemon), `NetworkManager`, `openresolv` are `/etc/resolv.conf` management framework. 
 <br> Also, you can modify `/etc/resolv.conf` manually. See [resolv.conf configuration on Gentoo Wiki](https://wiki.gentoo.org/wiki/Resolv.conf#Configuration)
 
