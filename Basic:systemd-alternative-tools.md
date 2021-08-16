@@ -86,6 +86,7 @@ Replaces: `systemd-networkd`
 Also, check out `iwctl`, `wpa_supplicant` and `NetworkManager` as an alternative favor.
 ### Network time synchronization
 Replace: `systemd-timesyncd`
+<br>
 Install `ntp` and `ntp-openrc` packages. Enable `ntp` service by: 
 `````````````````
 rc-service ntp-cilent start
