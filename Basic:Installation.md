@@ -50,3 +50,5 @@ startx
 `````````````
 exec <your DE/WM>
 `````````````
+##### VirtualBox
+For Legacy VirtualBox, mount the default Guest Addition image then run the VirtualBox Guest Addition `.run` file to finish setup. You do not need to compile additional modules
