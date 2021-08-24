@@ -23,12 +23,12 @@
 > You can do this step before running `installer` or in the dropped `chroot` shell 
 >
 - First, you need to create a partition. It must be formatted in FAT32 and must be equal or larger than 512MB (536870912 bytes)
-- Mount it to `<partition_you_want_to_install>/boot/efi` if you want to use UEFI
+- Mount it to `<partition_you_want_to_install>/boot/efi` if you want to use UEFI. Also, mount `efivarfs` to `/sys/firmware/efi/efivars`
 - Exit the `chroot` shell if you are in it
 - With Legacy, use the default command.
 - With UEFI, use the custom command for: `grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=grub /dev/sdX`. 
 ### Post installation 
-- Install the `tzdata` (since default installation isn't contained this package.)
+- Install the `tzdata` (since releases before 1.2.1 aren't contained this package.)
 ```````````````
 pacman -S tzdata --overwrite '*'
 ```````````````
