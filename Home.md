@@ -8,7 +8,7 @@
 <br>
 If you cannot find what you need, please check out [ArchWiki](https://wiki.archlinux.org) and [Artix Wiki](https://wiki.artixlinux.org/)
 
-# Categories
+## Categories
 |Name        |Purpose            |
 |-|-|
 |[Basic](https://github.com/hanhlinux/hanhlinux/wiki/Basic)|Wiki pages for daily usage and basic information|
