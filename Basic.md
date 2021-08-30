@@ -7,3 +7,4 @@
 - [OpenRC](https://github.com/hanhlinux/hanhlinux/wiki/Basic:OpenRC)
 - [Core libraries](https://github.com/hanhlinux/hanhlinux/wiki/Basic:Core-libraries)<sup>untested</sup>
 - [systemd alternative tools](https://github.com/hanhlinux/hanhlinux/wiki/Basic:systemd-alternative-tools)
+- [opendoas](https://github.com/hanhlinux/hanhlinux/wiki/Basic:opendoas)
