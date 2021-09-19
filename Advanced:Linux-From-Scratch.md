@@ -19,6 +19,13 @@ Download sources from `wget-list`
 - Remove `.BUILDINFO`, `.PKGINFO` and `.MTREE`
 ### Cross-toolchain
 See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
+- With `glibc`, execute the commands below to the build directory: 
+`````````
+echo "slibdir=/usr/lib" >> configparms
+echo "rtlddir=/usr/lib" >> configparms
+echo "sbindir=/usr/bin" >> configparms
+echo "rootsbindir=/usr/bin" >> configparms
+`````````
 ### Cross compiling
 See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter06/chapter06.html)
 - Do not install `m4`. We will install it later
