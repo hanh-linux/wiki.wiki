@@ -1,5 +1,7 @@
 ## Hanh Linux
 > This article is out-of-date since Hanh Linux is going to be an independent Linux distribution
+>
+
 A Linux distribution based on Artix by using LFS/BLFS guide to build. Hanh Linux supports x86_64 architecture, with rolling-release model and have a guided installer for users.
 ### Features
 - Simplicity: Around 120 packages installed; only contains basic packages, network management (dhcpcd and iwd),  an editor and some packages support the installation.
