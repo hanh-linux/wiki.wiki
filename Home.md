@@ -11,7 +11,7 @@ If you cannot find what you need, please check out [ArchWiki](https://wiki.archl
 ## Categories
 |Name        |Purpose            |
 |-|-|
-|[Basic](https://github.com/hanhlinux/hanhlinux/wiki/Basic)|Wiki pages for daily usage and basic information|
-|[Advanced](https://github.com/hanhlinux/hanhlinux/wiki/Advanced)|Wiki pages that support advanced users|
-|[Community](https://github.com/hanhlinux/hanhlinux/wiki/Community)|Wiki pages that are written by our community|
-|[External](https://github.com/hanhlinux/hanhlinux/wiki/External)|Redirect to helpful external websites|
+|[Basic](https://github.com/hanhlinux/hanhlinux/wiki/1.Basic)|Wiki pages for daily usage and basic information|
+|[Advanced](https://github.com/hanhlinux/hanhlinux/wiki/2.Advanced)|Wiki pages that support advanced users|
+|[Community](https://github.com/hanhlinux/hanhlinux/wiki/3.Community)|Wiki pages that are written by our community|
+|[External](https://github.com/hanhlinux/hanhlinux/wiki/4.External)|Redirect to helpful external websites|
