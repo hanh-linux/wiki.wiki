@@ -1,15 +1,15 @@
 ## Linux From Scratch
-> This Wiki page is for advanced users. Try at your own risks.
+> This Wiki page is deprecated. Try at your own risks.
 >
 > `pacman` 6.0 build error is fixed. See [this thread](https://bbs.archlinux.org/viewtopic.php?pid=1985353#p1985353)
 >
 This document is a guide for building a LFS system with `pacman` and `openrc` (can be replaced with `runit` or `s6`) to be an Artix-based system. 
 <br>
-Based on [Linux From Scratch 10.1](https://linuxfromscratch.org/lfs/view/stable/) and [benvd/lfs-pacman](https://github.com/benvd/lfs-pacman)
+Based on [Linux From Scratch 10.1](https://linuxfromscratch.org/lfs/view/10.1/) and [benvd/lfs-pacman](https://github.com/benvd/lfs-pacman)
 ### Requirements
-See [LFS requirements](https://linuxfromscratch.org/lfs/view/stable/chapter02/hostreqs.html)
+See [LFS requirements](https://linuxfromscratch.org/lfs/view/10.1/chapter02/hostreqs.html)
 ### Filesystem
-See [LFS filesystem](https://linuxfromscratch.org/lfs/view/stable/chapter02/chapter02.html), the guide is in 2.4 - 2.7
+See [LFS filesystem](https://linuxfromscratch.org/lfs/view/10.1/chapter02/chapter02.html), the guide is in 2.4 - 2.7
 ### Packages and patches
 Download sources from `wget-list`
 <br> 
@@ -18,7 +18,7 @@ Download sources from `wget-list`
 - Limited directories layout: Download `filesytem` package from Artix Linux server and unpack it to `$LFS` instead of creating `bin`,`etc`,`lib`,`sbin`,`usr`,`var`,`lib64`. Create `$LFS/tools` directory. 
 - Remove `.BUILDINFO`, `.PKGINFO` and `.MTREE`
 ### Cross-toolchain
-See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/stable/chapter05/chapter05.html)
+See [Cross-toolchain](https://www.linuxfromscratch.org/lfs/view/10.1/chapter05/chapter05.html)
 - With `glibc`, execute the commands below to the build directory: 
 `````````
 echo "slibdir=/usr/lib" >> configparms
@@ -27,10 +27,10 @@ echo "sbindir=/usr/bin" >> configparms
 echo "rootsbindir=/usr/bin" >> configparms
 `````````
 ### Cross compiling
-See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter06/chapter06.html)
+See [Cross compiling tools](https://www.linuxfromscratch.org/lfs/view/10.1/chapter06/chapter06.html)
 - Do not install `m4`. We will install it later
 ### Install temporary tools
-See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/stable/chapter07/chapter07.html)
+See [`chroot` and install additional tools](https://www.linuxfromscratch.org/lfs/view/10.1/chapter07/chapter07.html)
 - Enter `chroot` with command below:
 Enter `chroot` with commands below:
 `````````````````
@@ -88,7 +88,7 @@ unsquashfs -f -d $LFS <path to backup file>
 `````````
 Remember to `umount` virtual kernel filesystems (`$LFS/dev/pts`,`$LFS/dev`, `$LFS/proc`. `$LFS/sys` and `$LFS/run` ) before backup or restore. 
 ### Final system
-Don't use anything in [LFS Chapter 8](https://www.linuxfromscratch.org/lfs/view/stable/chapter08/chapter08.html). 
+Don't use anything in [LFS Chapter 8](https://www.linuxfromscratch.org/lfs/view/10.1/chapter08/chapter08.html). 
 <br>
 Enter `chroot` with commands below:
 `````````````````
@@ -311,7 +311,7 @@ The process would be like:
 - Similar to above, make packages and install `libarchive` as the last packages.
 #### Install another packages
 ##### Pre-installation
-- Download `wget` tarball from [BLFS](https://www.linuxfromscratch.org/blfs/view/stable/basicnet/wget.html)
+- Download `wget` tarball from [BLFS](https://linuxfromscratch.org/blfs/view/11.0/basicnet/wget.html)
 - Install the package by:
 ``````````
 ./configure --prefix=/tools --with-ssl=openssl
