@@ -1,4 +1,6 @@
 ## Basic:Installation
+> This Wiki page is out-of-date. Try at your own risks.
+>
 ### Pre-installation
 - For UEFI installation, consider disable Secure Boot.
 - Make sure you have compatible system requirements. See [system requirements](https://osdn.net/projects/hanhlinuxiso/releases/). 
