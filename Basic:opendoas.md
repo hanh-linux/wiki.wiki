@@ -1,4 +1,6 @@
 ## `opendoas`
+> This Wiki page is out-of-date. Try at your own risks.
+>
 Portable version of OpenBSD's `doas` for running command that must be done by using `root` permission. It is a lightweight replacements of `sudo`.
 ### Installation
 By default, `opendoas` is installed in Hanh Linux.
