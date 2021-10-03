@@ -1,5 +1,5 @@
 ## Core libraries
-> This is not tested, probably harmful to your system. Try at your own risk
+> This is deprecated and not tested, probably harmful to your system. Try at your own risk
 >
 By default, Hanh Linux only supports x64 architecture and C/C++ languages `glibc`, `gcc-libs` and `gcc` to reduce system size and slowness. This document is a guide to reinstall the multilib one. 
 ### Pre-installation
