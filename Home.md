@@ -1,7 +1,7 @@
 ## Welcome to the Hanh Wiki!
-> *The wiki is still updating! Submit your Wiki page to conux2007@gmail.com.*
+> Since we are working on an independent Hanh Linux, the Wiki will be discontinued for a short time! Try at your own risks.
 >
->*Use [Gentoo Wiki guidelines](https://wiki.gentoo.org/wiki/Gentoo_Wiki:Guidelines) for more information when writing a Wiki page*
+> Use [Gentoo Wiki guidelines](https://wiki.gentoo.org/wiki/Gentoo_Wiki:Guidelines) for more information when writing a Wiki page*
 >
 
 **Where you can find something useful for your Hanh Linux daily usage or maybe Linux developments.**
