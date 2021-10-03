@@ -1,5 +1,5 @@
 ## `systemd` alternative tools
-> This Wiki page is out-of-date.
+> This Wiki page is out-of-date. Try at your own risks.
 >
 This guide is for users who just move from other Linux distributions use `systemd` can find a repleacement for its features.
 <br>
