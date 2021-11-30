@@ -1,16 +1,18 @@
 ## Hanh Linux
-> This article is out-of-date since Hanh Linux is going to be an independent Linux distribution
->
-
-A Linux distribution based on Artix by using LFS/BLFS guide to build. Hanh Linux supports x86_64 architecture, with rolling-release model and have a guided installer for users.
-### Features
-- Simplicity: Around 120 packages installed; only contains basic packages, network management (dhcpcd and iwd),  an editor and some packages support the installation.
-- Lightweight: The installation image is under 650MB, and the system size is under 2,25 GB. We are adding support for netinstall so user can have a more lightweight system.
-- Rolling release: Access the newest packages, or roll back to their earlier versions. Not really stable, but more fun with expiriment.
-- `systemd`-less: Thanks to Artix, you can live without using a bloated and insecure init daemon by using OpenRC - Gentoo universal init daemon.
+An independent x86_64 Linux distribution built from scratch by using [mussel](https://github.com/firasuke/mussel).
+### Goal
+- Fast, lightweight: Small amount of pre-installed packages, small system size even without stripping. We also apply `-O3` optimization to all packages by default. 
+- Simple: Simple packages can do base tasks will be supported, even if they are GNU or not. The packages are written by us should be shell scripts or C/C++. 
+- Flexible: Build packages by your own, your flavor or build with pre-installed profile.
+- `systemd`-less: Hanh Linux uses OpenRC as the init system.
 ### History
-07/2021: Hanh Linux 1.0 release.
+- 07/2021: Hanh Linux 1.0 release.
+
+Hanh Linux was an Artix-based GNU/Linux distribution. It is built by using an isolated sandbox (LFS guide) which was slow and really complicated. Also, our repositories had low storage (using GitHub) and we couldn't keep the binaries up-to-date so we left Artix. 
+ - 11/2021: Hanh Linux 1.3 testing release
+
+This is a important release since everything inside the system structure is changed. 
 ### See also
 - [LFS target architecture](https://linuxfromscratch.org/lfs/view/stable/prologue/architecture.html): Non-multilib core libraries and components
 - [systemd reception](https://en.wikipedia.org/wiki/Systemd#Reception): systemd and Unix users
-- [OpenRC on Hanh Wiki](https://github.com/hanhlinux/hanhlinux/wiki/Basic:OpenRC): Guide to use OpenRC
+- [OpenRC on Hanh Wiki](https://github.com/hanhlinux/hanhlinux/wiki/Basic:OpenRC): Guide to use OpenRC<sup>out-of-date</sup>
