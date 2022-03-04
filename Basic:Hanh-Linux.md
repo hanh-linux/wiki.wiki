@@ -1,6 +1,5 @@
 ## Hanh Linux
-An independent x86_64 Linux distribution built from scratch by using [mussel](https://github.com/firasuke/mussel).
-### Goals
+An independent x86_64 Linux distribution built from scratch.
 - Fast, lightweight: Small amount of pre-installed packages, small system size even without stripping. We also apply `-O3` optimization to all packages by default. 
 - Simple: Simple packages can do base tasks will be supported, even if they are GNU or not. The packages are written by us should be shell scripts or C/C++. 
 - Flexible: Build packages by your own, your flavor or build with pre-installed profile.
