@@ -10,8 +10,11 @@ Building a Linux distribution by cross-compiling is considered more convenient a
 - Knowledge about Linux command-line tools and cross-compilation 
 
 Read more: [Toolchain Technical Notes](https://linuxfromscratch.org/lfs/view/stable/partintro/toolchaintechnotes.html) 
+ 
+## System design 
+### Binary-based or source-based
 
-## What to choose ? 
+## Components - What to choose?
 ### Compiler and C library combination
 There are three most popular toolchain combinations (at least in Linux): 
 
@@ -99,5 +102,3 @@ Xorg:
 Wayland: 
 - Pros: Smaller source code, potential features, secure.
 - Cons: Unstable, no NVIDIA support, some packages are not compatible.
-
-###
