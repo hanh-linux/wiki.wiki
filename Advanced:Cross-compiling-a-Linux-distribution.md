@@ -3,6 +3,7 @@
 
 Building a Linux distribution by cross-compiling is considered more convenient and faster than building a Linux distribution in an isolated sandbox (like LFS). This page will give you a brief instruction to cross-compile an independent Linux distribution, with some personal experience from Hanh Linux. 
 
+## ***PREPARATION***
 ## Requirements
 - Mostly `base-devel` (or similar groups) installed. For some distributions which split packages to smaller one such as `-dev` and `-doc`, install packages with `-dev` and maybe `-static` suffix as well.
 - For who want to use LLVM/Clang as cross-compiler, install them to your system. 
@@ -13,6 +14,41 @@ Read more: [Toolchain Technical Notes](https://linuxfromscratch.org/lfs/view/sta
  
 ## System design 
 ### Binary-based or source-based
+Binary-based systems use pre-compiled packages which are archived into tarballs.
+- Pros: Faster for users to install and upgrade system, ensure package compatible with custom settings.
+- Cons: Need storage, not customizable, partial upgrade (rolling release model).
+
+Source-based systems download scripts from repositories and build packages in local system.
+- Pros: Customizable (optimizations, install prefix), package link to system libraries after build (no partial upgrade), experience.
+- Cons: Advanced, use storage, time-consuming, errors in building. 
+
+### Rolling release or LTS
+Rolling release: 
+- Pros: Cutting-edge software, packages always up-to-date.
+- Cons: Unstable, partial upgrade (binary-based systems), time-consuming.
+
+LTS: 
+- Pros: Stable, less effort to update, consistency.
+- Cons: May not get the latest patches.
+
+### Traditional packages or hermetic packages: 
+Traditional packages are installed to a prefix (`/usr` or `/usr/local`). There is no separation between components in different packages.
+- Pros: Flexible (libraries and binaries are easy to find), default design of traditional POSIX systems (projects rely on this structure).
+- Cons: Too many components in a system directory, hard to get rid of all components when remove a packages.
+
+Hermetic packages are installed to prefix with packages name and version (`/pkgs/name-ver`). Packages are separated into directories.
+- Pros: Easy to manage, less partial upgrade (packages are built with specified libraries version).
+- Cons: Hard to build packages (different library paths must be added), not working with plugins, less flexible (binary path, `LD_LIBRARY_PATH`)
+#### `rw` packages and `ro` packages: 
+`rw` packages:
+- Pros: Suitable for read-write system with traditional package managers, customizable. 
+- Cons: Slow (have to extract components), vulnerable to threats.
+
+`ro` packages: 
+- Pros: Suitable for hermetic package managers (mount package files as block devices to mount point as package prefix directories), fast, less vulnerable to threats
+- Cons: Less customizable, overuse system virtual devices, hard to manage (FUSE exchange).
+
+Read more: [Distri hermetic packages](https://michael.stapelberg.ch/posts/2020-05-09-distri-hermetic-packages/)
 
 ## Components - What to choose?
 ### Compiler and C library combination
@@ -49,6 +85,7 @@ The two packages above work as a device nodes generator for system hardware.
 
 #### udev 
 Suitable for systems which aim to support a wide range of devices
+
 Pros: 
 - Automatically insert modules which are necessary
 - Supported by a wide range of packages. 
@@ -60,6 +97,7 @@ Cons:
 
 #### mdev
 Suitable for systems with fixed hardware. 
+
 Pros: 
 - Lightweight, included in `busybox`
 
@@ -102,3 +140,64 @@ Xorg:
 Wayland: 
 - Pros: Smaller source code, potential features, secure.
 - Cons: Unstable, no NVIDIA support, some packages are not compatible.
+
+## ***PROCESS***
+## Set up toolchain 
+### The process
+1. Build the cross compiler, cross binary tools and necessary libraries for target triple.
+2. Build the libc using installed cross tools above.
+3. Build additional libraries that are necessary for building other packages in the future.
+
+### Automatic way
+There are a wide range of packages/toolchain scripts out there. To know if which of them is suitable, ensure that: 
+- The selected package/toolchain script targets the expected architecture.
+The package/toolchain script target triple must be: \<ARCH\>(-\<DEVICE\>)-linux-\<LIBC/...\>. If it is different, it means that the package/toolchain script is for designed for other platforms. 
+- The selected package/toolchain script installed necessary components in target system root.
+With GCC, `musl`/`glibc` must be installed in `sysroot` folder. With LLVM/Clang, `musl`,`libunwind`, `compiler-rt`, `libc++` must be installed in system root.
+
+> Some suggestions:
+>
+> For GCC + glibc toolchain, take a reference at [apritzel/cross](https://github.com/apritzel/cross)
+>
+> For GCC + musl , use [firasuke/mussel](https://github.com/firasuke/mussel)
+>
+> For LLVM/Clang + musl, take a reference at [hanh-linux/stuff/clang-toolchain](https://github.com/hanh-linux/stuff/tree/main/clang-toolchain)
+>
+> There are still other packages/scripts to find out, try them yourself. Remember to change the target triple to suit your need.
+
+## Set necessary variables for compilation:
+Add to your shell `rc` file with modification: 
+```
+SYSROOT=       # path to target system root
+
+CHOST=         # target triple
+CBUILD=        # current system triple (get via gcc/clang -dumpmachine)
+
+CC=            # C compiler
+CXX=           # C++ compiler
+AS=            # Assembly compiler
+AR=            # archive tool
+RANLIB=        # ranlib tool
+LD=            # linker
+NM=            # nm tool
+STRIP=         # strip tool
+OBJCOPY=       # objcopy tool
+OBJDUMP=       # objdump tool
+READELF=       # readelf tool
+SIZE=          # size tool
+
+HOSTCC=        # path to current system C compiler
+HOSTCXX=       # path to current system C++ compiler
+HOSTLD=        # path to current system linker
+
+CFLAGS=        # Necessary C compiler flags
+CXXFLAGS=      # Necessary C++ compiler flags
+LDFLAGS=       # Necessary linker flags
+
+export CC CXX AR RANLIB LD NM STRIP OBJCOPY OBJDUMP READELF SIZE HOSTCC HOSTCXX HOSTLD CFLAGS CXXFLAGS CHOST CARCH LDFLAGS
+```
+
+`CFLAGS`, `CXXFLAGS`: should contain `--sysroot=$SYSROOT`, `-I<path>` (though some packages will use `CPPFLAGS`), optimization flags and other necessary flags.
+`LDFLAGS`: should contain `-l<libname>`, `-L<library directory>` and other necessary flags.
+  
+
