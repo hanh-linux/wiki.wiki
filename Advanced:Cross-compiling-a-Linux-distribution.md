@@ -108,7 +108,7 @@ Cons:
 ### Init systems
 #### `systemd`: 
 - Multi-functional, contain `udevd`.
-- Complex build, bloated, not following traditional UNIX principles.
+- Complex build, bloated, not following traditional UNIX principles, `glibc`-oriented(?).
 
 #### `openrc`: 
 - Fast, lightweight.
@@ -197,7 +197,33 @@ LDFLAGS=       # Necessary linker flags
 export CC CXX AR RANLIB LD NM STRIP OBJCOPY OBJDUMP READELF SIZE HOSTCC HOSTCXX HOSTLD CFLAGS CXXFLAGS CHOST CARCH LDFLAGS
 ```
 
-`CFLAGS`, `CXXFLAGS`: should contain `--sysroot=$SYSROOT`, `-I<path>` (though some packages will use `CPPFLAGS`), optimization flags and other necessary flags.
-`LDFLAGS`: should contain `-l<libname>`, `-L<library directory>` and other necessary flags.
-  
+- `CFLAGS`, `CXXFLAGS`: should contain `--sysroot=$SYSROOT`, `-I<path>` (though some packages will use `CPPFLAGS`), optimization flags and other necessary flags.
+- `LDFLAGS`: should contain `-l<libname>`, `-L<library directory>`, `-Wl,rpath-link,<path>` and other necessary flags.
+
+> Some packages requires those variables to be specified in the build command (as an arguments) manually.
+> If you do not know anything about optimization, just set `-O2 -pipe -march=<arch>` in CFLAGS and CXXFLAGS. Optimization flags need to be used carefully or compilation will fail.
+
+## Packages compilation
+Most packages will follow the recipe above (modifications needed for other build system):
+```
+./configure \
+      --prefix=/usr  \
+      --host=$CHOST \
+      --build=$CBUILD \
+      <additional arguments>
+make
+make DESTDIR=$sysroot install
+``` 
+
+If you do not know some stuff in building a package (what features to remove, patches, etc.), take a look at other Linux distros build recipes depends on your C library and compiler combination (CPU architecture also). 
+> I used [archlinux/svntogit-packages](https://github.com/archlinux/svntogit-packages), [Alpine Linux repo](https://git.alpinelinux.org/), [glaucuslinux/cerata](https://github.com/glaucuslinux/cerata), [iglunix/iglunix](https://github.com/iglunix/iglunix) and [ataraxialinux/ataraxia](https://github.com/ataraxialinux/ataraxia) for package reference. You can use Hanh Linux packages repo also as reference. 
+
+> Some packages may complain about undefined reference in its dependencies. Recompile them with `-fPIC`.
+
+## Final process
+- You can `chroot` to the built system root if possible. 
+- Set timezone at `/etc/localtime`
+- Set `root` password or auto-login. 
+- Generate an initramfs if using kernel with wide range of modules.
+- Setup for ISO: [hanh-linux/stuff/iso-tools](https://github.com/hanh-linux/stuff/tree/main/iso-tools), [hanh-linux/gen-initramfs](https://github.com/hanh-linux/gen-initramfs) (download the hooks-initramfs tarball file, take a look at all `iso` hook), [Explanation of how initramfs mounts the ISO](https://github.com/hanh-linux/gen-initramfs/wiki/Explanation-of-how-initramfs-mounts-the-ISO.)
 
